@@ -91,6 +91,45 @@ node src/seed.js
 
 ---
 
+---
+
+## Screenshots
+
+### Service Map & Overview
+![Service Map & Overview](./docs/dashboard.png)
+
+### Log Explorer (3-Pane Inspector)
+![Log Explorer](./docs/logs.png)
+
+### Incidents & Alerts
+![Incidents & Alerts](./docs/incidents.png)
+
+### Services & API Keys
+![Services & API Keys](./docs/services.png)
+
+---
+
+## AI Development Experience (Code0)
+
+Used the **Code0 VS Code Extension** during development to assist with scaffolding, debugging, and verification. Full details are documented in [CODE0_USAGE.md](./CODE0_USAGE.md).
+
+Key tasks assisted by Code0:
+1. **API & Schema Structuring:** Assisted in designing Express routes and Mongoose schemas (`Service`, `Log`, `Incident`). Independently verified request/response shapes and MongoDB persistence via `curl` and the dashboard.
+2. **Scoped API Key Authentication & Rotation:** Helped implement SHA-256 hashing for service API keys and rotation endpoints. Verified that rotated keys immediately invalidate previous keys during log ingestion.
+3. **Incident Deduplication & Analytics Sync:** Assisted with fingerprinting recurring errors into single incidents and wiring MongoDB aggregation counts to the overview cards. Verified counts matched actual open/acknowledged incidents.
+4. **Dashboard UI & State Management:** Helped build the dark-themed React dashboard (Service Map, 3-pane Log Explorer, Incident Queue, and 5-second auto-refresh toggle). Verified filtering, inspection, and live polling in the browser.
+
+---
+
+## Known Limitations
+
+- **Polling instead of WebSockets:** Live updates use a 5-second polling interval (`Auto: ON (5s)`) rather than real-time WebSockets or Server-Sent Events (SSE).
+- **No Alert Delivery Channels:** Incidents are tracked inside the dashboard queue without external email, Slack, or webhook notifications.
+- **Log Query Pagination:** The Log Explorer currently fetches the latest 100 logs (`limit=100`) and filters client-side rather than using server-side cursor pagination.
+- **Local Demo Seeding:** `server/src/seed.js` targets `http://localhost:5000/api` and expects the default user account (`vishwa@traceops.dev`) to exist.
+
+---
+
 ## License
 
 MIT
