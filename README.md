@@ -111,7 +111,7 @@ node src/seed.js
 
 ## AI Development Experience (Code0)
 
-Used the **Code0 VS Code Extension** during development to assist with scaffolding, debugging, and verification. Full details are documented in [CODE0_USAGE.md](./CODE0_USAGE.md).
+Used the **[Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0)** during development to assist with scaffolding, debugging, and verification. Full details are documented in [CODE0_USAGE.md](./CODE0_USAGE.md).
 
 Key tasks assisted by Code0:
 1. **API & Schema Structuring:** Assisted in designing Express routes and Mongoose schemas (`Service`, `Log`, `Incident`). Independently verified request/response shapes and MongoDB persistence via `curl` and the dashboard.
